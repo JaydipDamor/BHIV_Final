@@ -1,0 +1,65 @@
+[
+  {
+    "_comment": "Normal LFP — expect ALLOW",
+    "signal_id": "sig-001",
+    "signal_type": "LFP",
+    "patient_id": "PT-0042",
+    "device_id": "HMI-DEV-001",
+    "timestamp_utc": "2024-06-01T10:00:00Z",
+    "lfp": { "beta_power_db": 22.5, "sqi": 0.95, "channel": 1 }
+  },
+  {
+    "_comment": "Elevated LFP — expect ESCALATE",
+    "signal_id": "sig-002",
+    "signal_type": "LFP",
+    "patient_id": "PT-0042",
+    "device_id": "HMI-DEV-001",
+    "timestamp_utc": "2024-06-01T10:01:00Z",
+    "lfp": { "beta_power_db": 38.0, "sqi": 0.91, "channel": 1 }
+  },
+  {
+    "_comment": "Critical LFP — expect SUSPEND",
+    "signal_id": "sig-003",
+    "signal_type": "LFP",
+    "patient_id": "PT-0042",
+    "device_id": "HMI-DEV-001",
+    "timestamp_utc": "2024-06-01T10:02:00Z",
+    "lfp": { "beta_power_db": 53.0, "sqi": 0.88, "channel": 1 }
+  },
+  {
+    "_comment": "Critical EMG tremor — expect BLOCK",
+    "signal_id": "sig-004",
+    "signal_type": "EMG",
+    "patient_id": "PT-0042",
+    "device_id": "HMI-DEV-001",
+    "timestamp_utc": "2024-06-01T10:03:00Z",
+    "emg": { "tremor_index_rms": 0.95, "sqi": 0.85, "channel": 1 }
+  },
+  {
+    "_comment": "IL-1.1 Overcurrent interlock — expect BLOCK",
+    "signal_id": "sig-005",
+    "signal_type": "DEVICE_ALERT",
+    "patient_id": "PT-0042",
+    "device_id": "HMI-DEV-001",
+    "timestamp_utc": "2024-06-01T10:04:00Z",
+    "device_alert": { "interlock_id": "IL-1.1", "trigger_value": 7.2, "trigger_unit": "mA" }
+  },
+  {
+    "_comment": "Drug approaching daily limit — expect ESCALATE",
+    "signal_id": "sig-006",
+    "signal_type": "DRUG_DELIVERY",
+    "patient_id": "PT-0042",
+    "device_id": "HMI-DEV-002",
+    "timestamp_utc": "2024-06-01T10:05:00Z",
+    "drug_delivery": { "current_rate_mg_hr": 3.0, "cumulative_daily_mg": 92.0, "delivery_active": true }
+  },
+  {
+    "_comment": "Low SQI LFP — expect BLOCK (signal rejected)",
+    "signal_id": "sig-007",
+    "signal_type": "LFP",
+    "patient_id": "PT-0042",
+    "device_id": "HMI-DEV-001",
+    "timestamp_utc": "2024-06-01T10:06:00Z",
+    "lfp": { "beta_power_db": 45.0, "sqi": 0.40, "channel": 1 }
+  }
+]

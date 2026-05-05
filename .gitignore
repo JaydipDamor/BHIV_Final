@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+data/audit_logs/*.jsonl
+.DS_Store
+.venv/
+venv/
